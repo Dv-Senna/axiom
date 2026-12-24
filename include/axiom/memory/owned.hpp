@@ -8,7 +8,7 @@
 #include "axiom/traits/pointer.hpp"
 
 
-namespace axiom::ownership {
+namespace axiom::memory {
 	template <axiom::traits::pointer Ptr>
 	class Owned final {
 		public:
