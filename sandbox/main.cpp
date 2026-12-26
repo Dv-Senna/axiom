@@ -1,11 +1,41 @@
 #include <cstdint>
 #include <cstdlib>
 #include <print>
+#include <ranges>
 
 #include <axiom/test.hpp>
+#include <axiom/traits/bitmaskEnum.hpp>
 #include <axiom/traits/bitwise.hpp>
 #include <axiom/views/bitwise.hpp>
-#include <ranges>
+
+
+enum class Bitmask : std::size_t {
+	eBit0 = 0b01,
+	eBit1 = 0b10,
+	eBit10 = 0b10000000000
+};
+static_assert(axiom::traits::bitmask_enum<Bitmask>);
+
+enum class NonBitmask : std::size_t {
+	eBit0 = 0b01,
+	eBit1 = 0b10,
+	eBit10 = 0b10010000000
+};
+static_assert(!axiom::traits::bitmask_enum<NonBitmask>);
+
+enum class NonBitmask2 : std::size_t {
+	eBit0 = 0b00,
+	eBit1 = 0b10,
+	eBit10 = 0b10000000000
+};
+static_assert(!axiom::traits::bitmask_enum<NonBitmask2>);
+
+enum class NonBitmask3 : std::size_t {
+	eBit0 = 0b01,
+	eBit1 = 0b01,
+	eBit10 = 0b10000000000
+};
+static_assert(!axiom::traits::bitmask_enum<NonBitmask3>);
 
 
 auto main(int, char**) -> int {
