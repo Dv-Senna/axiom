@@ -13,7 +13,7 @@ namespace axiom::traits {
 
 
 	template <typename T>
-	concept bitwise_writtable = cvref_bitwise_iterable<T>
+	concept bitwise_writable = cvref_bitwise_iterable<T>
 		&& std::is_lvalue_reference_v<T>
 		&& !std::is_const_v<std::remove_reference_t<T>>;
 }
