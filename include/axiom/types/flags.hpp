@@ -54,11 +54,16 @@ namespace axiom::types {
 				return *this;
 			}
 
-			constexpr auto toggle(const T flag) noexcept -> Flags& {
-				if (this->has(flag))
-					this->remove(flag);
-				else
+			constexpr auto set(const T flag, const bool value) noexcept -> Flags& {
+				if (value)
 					this->add(flag);
+				else
+					this->remove(flag);
+				return *this;
+			}
+
+			constexpr auto toggle(const T flag) noexcept -> Flags& {
+				this->set(flag, !this->has(flag));
 				return *this;
 			}
 

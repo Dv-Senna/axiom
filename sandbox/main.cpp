@@ -3,20 +3,21 @@
 #include <cstdlib>
 #include <print>
 #include <ranges>
+#include <utility>
 
+#include <axiom/bitmaskEnum.hpp>
 #include <axiom/test.hpp>
 #include <axiom/traits/bitmaskEnum.hpp>
 #include <axiom/traits/bitwise.hpp>
 #include <axiom/types/flags.hpp>
 #include <axiom/views/bitwise.hpp>
 #include <axiom/views/flags.hpp>
-#include <utility>
 
 
 enum class Bitmask : std::size_t {
 	eBit0 = 0b01,
+	eBit10 = 0b10000000000,
 	eBit1 = 0b10,
-	eBit10 = 0b10000000000
 };
 static_assert(axiom::traits::bitmask_enum<Bitmask>);
 
@@ -43,6 +44,22 @@ static_assert(!axiom::traits::bitmask_enum<NonBitmask3>);
 
 
 auto main(int, char**) -> int {
+	std::println("Unsorted enumerators of Bitmask :");
+	template for (constexpr auto enumerator_value : std::define_static_array(std::meta::enumerators_of(^^Bitmask))) {
+		std::println("\t{}", std::meta::display_string_of(enumerator_value));
+	}
+
+	std::println("Sorted enumerators of Bitmask :");
+	template for (constexpr auto enumerator_value : std::define_static_array(axiom::get_ordered_reflected_flags_from_enum<Bitmask> ())) {
+		std::println("\t{}", std::meta::display_string_of(enumerator_value));
+	}
+
+	std::println("Sorted enumerators of Bitmask (runtime value) :");
+	for (const auto value : axiom::get_ordered_flags_from_enum<Bitmask> ()) {
+		std::println("\t{:b}", std::to_underlying(value));
+	}
+	std::println("");
+
 	std::uint8_t foo {12};
 	std::print("(12)_10 = (");
 	for (const auto bit : axiom::views::bitwiseReader(foo) | std::views::reverse)
