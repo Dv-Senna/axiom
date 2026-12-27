@@ -1,3 +1,4 @@
+#include <cassert>
 #include <cstdint>
 #include <cstdlib>
 #include <print>
@@ -6,7 +7,10 @@
 #include <axiom/test.hpp>
 #include <axiom/traits/bitmaskEnum.hpp>
 #include <axiom/traits/bitwise.hpp>
+#include <axiom/types/flags.hpp>
 #include <axiom/views/bitwise.hpp>
+#include <axiom/views/flags.hpp>
+#include <utility>
 
 
 enum class Bitmask : std::size_t {
@@ -47,6 +51,27 @@ auto main(int, char**) -> int {
 
 	axiom::views::bitwiseWriter(foo)[1].flip();
 	std::println("{}", foo);
+
+
+	axiom::types::Flags<Bitmask> flags {Bitmask::eBit1, Bitmask::eBit10};
+	assert(!flags.has(Bitmask::eBit0));
+	assert(flags.has(Bitmask::eBit1));
+	assert(flags.has(Bitmask::eBit10));
+
+	std::println("Flags in {:b} :", flags.get_underlying());
+	for (const auto flag : axiom::views::flagsReader(flags))
+		std::println("\t{:b}", std::to_underlying(flag));
+
+	flags = ~flags;
+
+	assert(flags.has(Bitmask::eBit0));
+	assert(!flags.has(Bitmask::eBit1));
+	assert(!flags.has(Bitmask::eBit10));
+
+	std::println("Flags in {:b} :", flags.get_underlying());
+	for (const auto flag : axiom::views::flagsReader(flags))
+		std::println("\t{:b}", std::to_underlying(flag));
+
 
 	std::println("{}", axiom::get_hello_string());
 
