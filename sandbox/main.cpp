@@ -62,8 +62,9 @@ auto main(int, char**) -> int {
 
 	std::uint8_t foo {12};
 	std::print("(12)_10 = (");
-	for (const auto bit : axiom::views::bitwiseReader(foo) | std::views::reverse)
+	for (const auto bit : axiom::views::bitwiseReader(foo) | std::views::reverse) {
 		std::print("{}", static_cast<std::size_t> (!!bit));
+	}
 	std::println(")_2");
 
 	axiom::views::bitwiseWriter(foo)[1].flip();
@@ -76,8 +77,9 @@ auto main(int, char**) -> int {
 	assert(flags.has(Bitmask::eBit10));
 
 	std::println("Flags in {:b} :", flags.get_underlying());
-	for (const auto flag : axiom::views::flagsReader(flags))
+	for (const auto flag : axiom::views::flagsReader(flags)) {
 		std::println("\t{:b}", std::to_underlying(flag));
+	}
 
 	flags = ~flags;
 
@@ -86,8 +88,22 @@ auto main(int, char**) -> int {
 	assert(!flags.has(Bitmask::eBit10));
 
 	std::println("Flags in {:b} :", flags.get_underlying());
-	for (const auto flag : axiom::views::flagsReader(flags))
+	for (const auto flag : axiom::views::flagsReader(flags)) {
 		std::println("\t{:b}", std::to_underlying(flag));
+	}
+
+	for (auto flag : axiom::views::flagsWriter(flags) | std::views::reverse) {
+		flag.flip();
+	}
+
+	assert(!flags.has(Bitmask::eBit0));
+	assert(flags.has(Bitmask::eBit1));
+	assert(flags.has(Bitmask::eBit10));
+
+	std::println("Flags in {:b} :", flags.get_underlying());
+	for (const auto flag : axiom::views::flagsReader(flags)) {
+		std::println("\t{:b}", std::to_underlying(flag));
+	}
 
 
 	std::println("{}", axiom::get_hello_string());

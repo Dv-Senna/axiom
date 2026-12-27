@@ -42,7 +42,7 @@ namespace axiom::ranges {
 				return !!((*m_value >> m_index) & static_cast<MaskType> (1));
 			}
 
-			constexpr auto operator==(const bool value) noexcept -> bool {
+			constexpr auto operator==(const bool value) const noexcept -> bool {
 				return !!*this == value;
 			}
 
