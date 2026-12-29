@@ -1,3 +1,6 @@
+#include "axiom/scope/errorGuard.hpp"
+#include "axiom/scope/guard.hpp"
+#include "axiom/scope/successGuard.hpp"
 #include <cassert>
 #include <cstdint>
 #include <cstdlib>
@@ -104,6 +107,38 @@ auto main(int, char**) -> int {
 	for (const auto flag : axiom::views::flagsReader(flags)) {
 		std::println("\t{:b}", std::to_underlying(flag));
 	}
+
+
+	{
+		axiom::scope::Guard _ {[] noexcept {
+			std::println("Scope guard");
+		}};
+
+		axiom::scope::SuccessGuard _ {[] noexcept {
+			std::println("Success!");
+		}};
+
+		axiom::scope::ErrorGuard _ {[] noexcept {
+			std::println("No error (never printed)");
+		}};
+	}
+
+	try {
+		axiom::scope::Guard _ {[] noexcept {
+			std::println("Error scope guard");
+		}};
+
+		axiom::scope::SuccessGuard _ {[] noexcept {
+			std::println("No success :,(  (never printed)");
+		}};
+
+		axiom::scope::ErrorGuard _ {[] noexcept {
+			std::println("Error!");
+		}};
+
+		throw 0;
+	}
+	catch (...) {}
 
 
 	std::println("{}", axiom::get_hello_string());
