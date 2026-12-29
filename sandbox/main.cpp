@@ -1,7 +1,10 @@
 #include "axiom/scope/errorGuard.hpp"
 #include "axiom/scope/guard.hpp"
 #include "axiom/scope/successGuard.hpp"
+#include "axiom/types/endian.hpp"
+#include <bit>
 #include <cassert>
+#include <concepts>
 #include <cstdint>
 #include <cstdlib>
 #include <print>
@@ -107,6 +110,23 @@ auto main(int, char**) -> int {
 	for (const auto flag : axiom::views::flagsReader(flags)) {
 		std::println("\t{:b}", std::to_underlying(flag));
 	}
+
+
+	std::uint16_t endian_value {0x1234};
+	axiom::types::Endian<std::uint16_t, std::endian::native> native_endian {endian_value};
+	axiom::types::Endian<std::uint16_t, std::endian::little> little_endian {endian_value};
+	axiom::types::Endian<std::uint16_t, std::endian::big> big_endian {endian_value};
+	std::println("native endian : {:x}", native_endian.get());
+	std::println("little endian : {:x}", little_endian.get());
+	std::println("big endian : {:x}", big_endian.get());
+
+	void* ptr_endian_value {(void*)0x0123456789abcdef};
+	axiom::types::Endian<void*, std::endian::native> ptr_native_endian {ptr_endian_value};
+	axiom::types::Endian<void*, std::endian::little> ptr_little_endian {ptr_endian_value};
+	axiom::types::Endian<void*, std::endian::big> ptr_big_endian {ptr_endian_value};
+	std::println("ptr native endian : {}", ptr_native_endian.get());
+	std::println("ptr little endian : {}", ptr_little_endian.get());
+	std::println("ptr big endian : {}", ptr_big_endian.get());
 
 
 	{
